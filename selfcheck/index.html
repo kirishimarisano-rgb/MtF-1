@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MtF 自我檢視</title>
+<meta name="claude:search" content="一個分步驟的自我檢視問卷，幫跨性別女性整理自己的感受、對荷爾蒙治療與性別確認手術的了解、想要的改變、現實條件和健康注意事項。完成後顯示多面向的準備度圖、需求對應和下一步建議，不是診斷也不給總分。答案只存在使用者自己的瀏覽器。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eceef0);--mute:light-dark(#5b616a,#a0a7af);
+--line:light-dark(#e2e5e9,#2b3036);--blue:light-dark(#1b77a0,#6cc7f0);--pink:light-dark(#c0466f,#f2a3bb);
+--bf:light-dark(#e7f6fd,#13252e);--pf:light-dark(#fdeef3,#2d1a22);--ok:light-dark(#1d7a4f,#7fd3a8);--bad:light-dark(#b3402a,#f0a08e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:780px;margin:0 auto}
+header{background:var(--bf)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:.01em}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 8px}
+h3{font-size:19px;margin:28px 0 8px}
+header p{margin:0;max-width:62ch;color:var(--mute)}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+nav .scroll{display:flex;gap:4px;padding-inline:max(5vw,16px);max-width:calc(780px + 10vw);margin:0 auto}
+.scroll{overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 10px;font:inherit;font-size:15px;color:var(--mute);cursor:pointer;min-height:44px}
+nav button.on{color:var(--ink);border-color:var(--pink);font-weight:700}
+nav button.done{color:var(--ink)}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 26px}
+legend{font-weight:700;padding:0;margin-bottom:10px;font-size:18px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:15px;margin:-4px 0 12px;clear:both}
+.opts{display:grid;gap:8px;clear:both}
+.opts.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--mute)}
+.opt input{accent-color:var(--pink);width:18px;height:18px;flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--pink);background:var(--pf)}
+.opt:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--bad)}
+.opt:has(input:disabled){cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-left:3px solid var(--blue);background:var(--bf);font-size:16px}
+.fb b.ok{color:var(--ok)}.fb b.bad{color:var(--bad)}
+.note{font-size:15px;color:var(--mute);margin:6px 0 0 30px}
+.alert{margin:14px 0;padding:16px 18px;background:var(--pf);border-left:4px solid var(--pink)}
+.alert h4{margin:0 0 6px;font-size:17px}
+.alert ul{margin:6px 0 0;padding-left:20px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 8px;border-top:1px solid var(--line)}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:10px 20px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,nav button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.disc{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;align-items:center;margin:12px 0 8px}
+svg text{font:14px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:var(--mute)}
+.k-h{color:var(--blue);font-weight:700}.k-s{color:var(--pink);font-weight:700}
+.rows{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.r i{display:block;height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.r i b{display:block;height:100%}
+.r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lvl{font-size:15px;color:var(--mute);margin:2px 0 14px}
+.dim{opacity:.45}
+dl.sum{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;margin:8px 0}
+dl.sum dt{color:var(--mute)}dl.sum dd{margin:0}
+ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin-bottom:14px}ol.steps li p{margin:2px 0 0;color:var(--mute);font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:3px;margin:0 4px 4px 0;border:1px solid var(--line)}
+.tag.h{border-color:var(--blue);color:var(--blue)}.tag.s{border-color:var(--pink);color:var(--pink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}dl.sum{grid-template-columns:minmax(0,1fr)}dl.sum dd{margin-bottom:8px}}
+@media print{nav,.bar,header p{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>MtF 自我檢視</h1>
+<p>整理自己的感受、知道多少、想要什麼、條件夠不夠。這不是醫生的診斷，也不會給你一個「合格」分數，只是幫你看清楚現在走到哪裡、下一步可以做什麼。</p>
+</div></header>
+<nav aria-label="步驟"><div class="scroll" id="nav"></div></nav>
+<main class="band"><div class="wrap" id="main"></div></main>
+
+<script>
+{
+const KEY='mtf-selfcheck-v1';
+let st={step:0,a:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)st=s}catch(e){}
+const hd=window.claude?.hot?.data;if(hd&&hd.a)st=hd;
+window.claude?.hot?.snapshot?.(()=>st);
+const a=()=>st.a;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const FREQ=['完全不會','偶爾','有時','常常','總是'];
+const AGREE=['完全不同意','不太同意','普通','大致同意','完全同意'];
+const WANT=['不想要','無所謂','有點想','非常想'];
+
+const STEPS=[
+{id:'intro',n:'開始'},{id:'feel',n:'感受'},{id:'know',n:'知識'},{id:'goal',n:'目標'},
+{id:'real',n:'條件'},{id:'health',n:'健康'},{id:'eval',n:'評估'},{id:'result',n:'結果'}];
+
+const Q={
+intro:[
+{id:'age',type:'choice',t:'你的年齡',opts:['18 歲以上','未滿 18 歲']}],
+feel:[
+{id:'f_body',type:'scale',t:'我對自己身上的男性特徵（鬍子、體毛、聲音、下體等）感到困擾。',opts:FREQ},
+{id:'f_social',type:'scale',t:'被別人當成男性看待或稱呼時，我感到不舒服。',opts:FREQ},
+{id:'f_eu1',type:'scale',t:'想像自己以女性的樣子生活時，我感到放鬆或開心。',opts:FREQ},
+{id:'f_eu2',type:'scale',t:'用女性的名字、稱呼或打扮時，我覺得「這才是我」。',opts:[...FREQ,'還沒試過']},
+{id:'f_dur',type:'choice',t:'這些感受大概持續多久了？',opts:['不到半年','半年到兩年','兩年以上','從小就有','說不上來']},
+{id:'f_stab',type:'choice',t:'這些感受的強度',opts:['一直很穩定','有起伏，但一直都在','時有時無','最近才變強']},
+{id:'f_id',type:'choice',t:'現在你會怎麼描述自己的性別認同？',opts:['我很確定自己是女性','大致確定，偏向女性','可能是非二元或性別流動','還在探索，不確定','很混亂，說不清楚']},
+{id:'f_parts',type:'multi',t:'哪些地方讓你最不舒服？（可複選）',opts:['鬍子','體毛','聲音','胸部平坦','下體','喉結','臉型輪廓','骨架或肩寬','皮膚粗糙或出油','髮線後退','沒有特別不舒服的部位'],none:10},
+{id:'f_life',type:'scale',t:'這些感受對你的日常生活（工作、睡眠、人際）影響多大？',opts:['沒有影響','有一點','中等','很大','非常大']},
+{id:'f_safe',type:'choice',t:'最近兩週，你有沒有出現傷害自己，或不想活下去的念頭？',hint:'這題只用來決定要不要顯示求助資源，不影響任何分數。',opts:['沒有','偶爾閃過','常常有','不想回答'],live:1}],
+know:[
+{id:'k1',type:'quiz',p:'h',tp:'聲音',t:'HRT（雌激素加抗雄藥）會讓聲音變高嗎？',opts:['會，幾個月後就會明顯變高','不會，聲音要靠訓練或手術','只有年輕時開始才會'],ans:1,ex:'經過男性青春期後，聲帶已經變長變厚，雌激素不會讓它變回來。聲音女性化主要靠聲音訓練，有些人會再考慮嗓音手術。'},
+{id:'k2',type:'quiz',p:'h',tp:'不可逆的變化',t:'停止 HRT 後，已經長出來的乳房會怎樣？',opts:['會完全消失','大多會留下來，屬於不可逆的變化','會繼續長大'],ans:1,ex:'乳房組織一旦發育，停藥後大致會留下來。開始前要確定自己能接受這是不可逆的。'},
+{id:'k3',type:'quiz',p:'h',tp:'除毛',t:'HRT 對鬍子的效果？',opts:['幾個月內鬍子會完全消失','會變細、長得慢，但通常還需要雷射或電針','完全沒有效果'],ans:1,ex:'雌激素和抗雄藥能讓毛髮變細、長得慢，但鬍子通常無法只靠 HRT 去掉，大多數人會另外做雷射或電針除毛。'},
+{id:'k4',type:'quiz',p:'h',tp:'生育力',t:'HRT 對生育力的影響？',opts:['沒有影響','精子會減少，停藥後一定會恢復','精子會減少，而且可能無法恢復，所以建議開始前考慮保存精子'],ans:2,ex:'長期 HRT 會讓精子大幅減少，停藥後能不能恢復因人而異，也可能無法恢復。想要親生小孩的話，指引建議在開始前就討論精子冷凍保存。'},
+{id:'k5',type:'quiz',p:'h',tp:'效果時間',t:'HRT 的身體變化大概要多久才接近完整效果？',opts:['幾週','三到六個月','通常要兩到五年'],ans:2,ex:'皮膚、脂肪、胸部的變化多半在三到六個月開始出現，但要兩到五年才接近最大效果，乳房常要兩到三年。'},
+{id:'k6',type:'quiz',p:'h',tp:'HRT 的極限',t:'成年後開始 HRT，身高和骨架會改變嗎？',opts:['會變矮、肩膀變窄','不會改變','只有肩膀會變窄'],ans:1,ex:'成年後骨骼已經定型，HRT 不會改變身高、肩寬、手腳大小或喉結。'},
+{id:'k7',type:'quiz',p:'h',tp:'血栓風險',t:'下面哪一項會明顯提高雌激素治療的血栓風險？',opts:['抽菸','喝咖啡','規律運動'],ans:0,ex:'抽菸會大幅提高血栓和心血管風險。口服雌激素的血栓風險也比貼片、凝膠或注射高一些，這是醫生會先問的事。'},
+{id:'k8',type:'quiz',p:'h',tp:'劑量',t:'藥吃越多，變化就越快越好嗎？',opts:['對，越多越快','不對，超過目標濃度不會更快，只會增加風險','只有抗雄藥是這樣'],ans:1,ex:'血中濃度到了目標範圍後再加量，變化不會更快，反而增加血栓等風險。這也是要定期抽血的原因之一。'},
+{id:'k9',type:'quiz',p:'h',tp:'抽血追蹤',t:'為什麼 HRT 期間要定期抽血？',opts:['只是醫院的規定，沒有意義','確認雌二醇和睪固酮濃度，並檢查肝功能、鉀離子、泌乳素等安全指標','只是為了確認有沒有懷孕'],ans:1,ex:'抽血用來調整劑量，也用來追蹤不同藥物的副作用，例如螺內酯會影響鉀離子，環丙孕酮會影響泌乳素。'},
+{id:'k10',type:'quiz',p:'h',tp:'抗雄藥',t:'關於抗雄藥環丙孕酮（CPA），哪個說法正確？',opts:['完全沒有副作用','長期高劑量使用和腦膜瘤風險上升有關，現在多建議低劑量','它是雌激素的一種'],ans:1,ex:'歐洲藥品管理局 2020 年指出，長期、高劑量使用 CPA 和腦膜瘤風險上升有關。跨性別 HRT 現在多用低劑量，或改用其他方式抑制睪固酮。'},
+{id:'s1',type:'quiz',p:'s',tp:'術後擴張',t:'陰道成形術後需要什麼長期護理？',opts:['不需要任何護理','要定時用擴張器擴張，頭幾個月特別頻繁，之後也要長期維持','只需要回診一次'],ans:1,ex:'術後要定時擴張，避免新形成的陰道變窄。頭幾個月一天好幾次，之後次數減少，但通常要長期維持。不想擴張的話，也有不做陰道深度的「零深度」術式。'},
+{id:'s2',type:'quiz',p:'s',tp:'術前除毛',t:'很多 SRS 術式在手術前需要先做什麼？',opts:['什麼都不用','把要用來做陰道內壁的皮膚區域永久除毛','先隆乳'],ans:1,ex:'常見的陰莖內翻術用陰莖和陰囊皮膚做陰道內壁，那裡的毛髮沒先處理，術後可能長在裡面。永久除毛常需要好幾個月，要提早規劃。'},
+{id:'s3',type:'quiz',p:'s',tp:'生育力',t:'SRS 之後還能有親生小孩嗎？',opts:['可以，跟以前一樣','不行，睪丸會被移除，這是不可逆的','只要停 HRT 就可以'],ans:1,ex:'SRS 會移除睪丸，之後無法再產生精子。想要親生小孩，要在手術前（最好在 HRT 前）保存精子。'},
+{id:'s4',type:'quiz',p:'s',tp:'睪丸切除術',t:'只摘除睪丸（睪丸切除術）是什麼樣的選項？',opts:['沒有這種手術','比較小的手術，之後通常可以停用抗雄藥，但外觀不會變成陰道','和陰道成形術完全一樣'],ans:1,ex:'睪丸切除術手術較小、恢復較快。做完後身體不再大量分泌睪固酮，通常可以停掉抗雄藥。有些人只做這個，有些人把它當成之後 SRS 前的一步。'},
+{id:'s5',type:'quiz',p:'s',tp:'手術前的 HRT',t:'WPATH SOC8 對手術前 HRT 的建議大概是？',opts:['不需要任何 HRT','多數情況建議先接受 HRT 至少 6 個月，除非不適合或本人不想要','必須 HRT 滿 5 年'],ans:1,ex:'SOC8 建議做睪丸切除或陰道成形術前，多數人先接受至少 6 個月荷爾蒙治療，除非醫療上不適合，或本人不想要 HRT。實際要求依醫院和國家不同。'},
+{id:'s6',type:'quiz',p:'s',tp:'恢復期',t:'陰道成形術的恢復期大概多久？',opts:['隔天就能上班','通常幾週到兩三個月才能回到一般工作和活動','要休息兩年'],ans:1,ex:'住院大約一週，之後幾週行動受限，回到辦公類工作常要 6 到 8 週，劇烈運動要更久，各醫院說法不同。'}],
+goal:[
+{id:'g_breast',type:'scale',t:'胸部發育',opts:WANT},
+{id:'g_skin',type:'scale',t:'皮膚變軟、出油減少',opts:WANT},
+{id:'g_fat',type:'scale',t:'脂肪分佈改變（臀部、大腿，臉變柔和）',opts:WANT},
+{id:'g_bodyhair',type:'scale',t:'體毛變少變細',opts:WANT},
+{id:'g_face',type:'scale',t:'鬍子消失',opts:WANT},
+{id:'g_voice',type:'scale',t:'聲音女性化',opts:WANT},
+{id:'g_gen',type:'scale',t:'下體變成女性外觀',opts:WANT},
+{id:'g_testes',type:'scale',t:'不再有睪丸、停止分泌睪固酮',opts:WANT},
+{id:'g_ffs',type:'scale',t:'臉部輪廓女性化（額頭、下顎、喉結）',opts:WANT},
+{id:'g_lib',type:'scale',t:'減少自發勃起和性衝動',opts:WANT},
+{id:'g_clear',type:'scale',t:'我清楚知道自己想要哪些改變。',opts:AGREE},
+{id:'g_irrev',type:'scale',t:'我能接受有些變化（例如乳房發育）是不可逆的。',opts:AGREE},
+{id:'g_own',type:'scale',t:'想做這些改變，主要是出於自己的意願，不是為了迎合別人。',opts:AGREE},
+{id:'g_fert',type:'choice',t:'關於生育',opts:['我不想要有親生小孩','想要，已經保存或計畫保存精子','想要，但還沒想過怎麼做','還沒想過這件事']},
+{id:'g_dil',type:'choice',t:'陰道成形術後要長期定時擴張，你能接受嗎？',opts:['能接受','不確定','不能接受','不考慮 SRS']},
+{id:'g_hrt',type:'choice',t:'你目前的 HRT 狀況',opts:['還沒開始','在醫生指導下進行中','自行用藥（DIY）中','以前做過，現在停了']},
+{id:'g_mon',type:'choice',t:'如果正在 HRT，已經多久？',opts:['不適用','不到 6 個月','6 到 12 個月','1 年以上']}],
+real:[
+{id:'r_sup',type:'scale',t:'身邊至少有一個人知道並支持我。',opts:AGREE},
+{id:'r_home',type:'choice',t:'如果家人知道，你的居住或人身安全會受影響嗎？',opts:['不會','可能會','一定會','家人已經知道而且支持']},
+{id:'r_work',type:'scale',t:'我在工作或學校的處境大致安全。',opts:AGREE},
+{id:'r_acc',type:'scale',t:'我知道可以去哪裡找願意協助跨性別者的醫生。',opts:AGREE},
+{id:'r_ch',type:'choice',t:'HRT 的長期費用（藥物、抽血、看診）',opts:['負擔得起','有點吃力','負擔不起','不清楚要多少']},
+{id:'r_cs',type:'choice',t:'SRS 的費用',opts:['負擔得起，或有保險給付','正在存錢','目前負擔不起','不考慮 SRS','不清楚要多少']},
+{id:'r_rec',type:'choice',t:'你能安排 SRS 後約 6 到 8 週的休養嗎？',opts:['可以','可能可以','不行','不考慮 SRS']},
+{id:'r_mh',type:'scale',t:'我有可以談心理狀態的專業管道（心理師、精神科、諮商）。',opts:AGREE},
+{id:'r_stab',type:'scale',t:'我目前的生活（住處、收入、身心狀況）大致穩定。',opts:AGREE}],
+health:[
+{id:'h',type:'flags',t:'有沒有以下情況？（可複選）',hint:'這一頁不扣分，只會標出「要先跟醫生談」的事。',none:11,opts:[
+['我目前抽菸','抽菸加上雌激素會大幅提高血栓風險，醫生通常會強烈建議戒菸；很多外科醫生也要求術前停菸。'],
+['我或直系家人曾有血栓（深部靜脈栓塞、肺栓塞）','血栓病史會影響雌激素的種類和給藥方式，醫生可能優先用貼片或凝膠，並做更多檢查。'],
+['我有心血管疾病、高血壓或中風病史','需要先評估心血管風險，HRT 方案可能要調整。'],
+['我有伴隨預兆的偏頭痛','有預兆的偏頭痛和中風風險有關，要讓醫生知道。'],
+['我有肝臟疾病','口服藥物要經過肝臟代謝，可能要改用其他給藥方式，並追蹤肝功能。'],
+['我有腎臟疾病或鉀離子問題','抗雄藥螺內酯會讓鉀離子上升，可能要換別的藥。'],
+['我有泌乳素過高、腦下垂體問題或腦膜瘤病史','這會影響抗雄藥的選擇，特別是環丙孕酮（CPA）。'],
+['我的家族有乳癌病史','HRT 會讓乳房組織發育，醫生可能建議之後定期做乳房檢查。'],
+['我有糖尿病','需要和醫生討論血糖控制，以及手術的傷口癒合。'],
+['我有正在治療的精神或心理狀況','這不代表不能接受治療。SOC8 的要求是相關狀況有被評估和處理，讓治療過程更順。'],
+['我的體重可能超出外科手術的建議範圍','不少外科醫生對手術有 BMI 上限，和 HRT 本身無關。'],
+['以上都沒有','']]}],
+eval:[
+{id:'e',type:'checks',t:'這些是醫生通常會確認的事。勾選你覺得已經符合的。',hint:'整理自 WPATH 照護標準第八版（SOC8，2022）對成人的評估重點。實際要求依國家、醫院和醫生不同。',opts:[
+'我的性別不一致感明顯，而且持續了一段時間',
+'我理解治療的效果、風險和不可逆的部分，能自己做決定',
+'可能影響治療的身心狀況，已經被評估或處理',
+'我知道治療對生育的影響，也想過要不要保存生育力',
+'我已經有（或預約了）專業人員的評估']}]};
+
+const ALL=Object.values(Q).flat();
+const byId=id=>ALL.find(q=>q.id===id);
+const v=id=>a()[id];
+const has=id=>v(id)!=null&&!(Array.isArray(v(id))&&!v(id).length);
+
+const CRISIS=`<div class="alert" role="note"><h4>你不用一個人扛著</h4>
+如果現在很難受，請先找人談。這些專線都免費或可以匿名：
+<ul><li>台灣：安心專線 1925（24 小時）、生命線 1995、張老師 1980</li>
+<li>香港：撒瑪利亞防止自殺會 2389 2222</li>
+<li>歐洲多國：情緒支持專線 116 123</li>
+<li>有立即危險時：台灣 119、香港 999、歐洲 112、美國 988 或 911</li></ul></div>`;
+
+function qHTML(q){
+  const val=v(q.id);let body='',extra='';
+  if(['scale','choice','quiz'].includes(q.type)){
+    const lock=q.type==='quiz'&&val!=null;
+    body=`<div class="opts${q.type==='scale'?' row':''}" role="radiogroup">`+q.opts.map((o,i)=>{
+      const c=lock?(i===q.ans?' ok':i===val?' bad':''):'';
+      return `<label class="opt${c}"><input type="radio" name="${q.id}" id="${q.id}-${i}" data-q="${q.id}" value="${i}"${val===i?' checked':''}${lock?' disabled':''}><span>${o}</span></label>`}).join('')+'</div>';
+    if(lock)extra=`<div class="fb">${val===q.ans?'<b class="ok">答對了。</b>':`<b class="bad">正確答案是「${q.opts[q.ans]}」。</b>`}${q.ex}</div>`;
+    if(q.id==='f_safe'&&(val===1||val===2))extra=CRISIS;
+    if(q.id==='age'&&val===1)extra=`<div class="fb">這個工具主要是給成人用的。未成年的路徑不一樣，常見的是先在家長或監護人同意下找兒少性別門診，可能會先討論青春期阻斷劑。你還是可以繼續填，把它當成整理想法的工具。</div>`;
+  }else{
+    const arr=val||[];
+    const lab=o=>Array.isArray(o)?o[0]:o;
+    body='<div class="opts">'+q.opts.map((o,i)=>`<label class="opt"><input type="checkbox" id="${q.id}-${i}" data-q="${q.id}" value="${i}"${arr.includes(i)?' checked':''}><span>${lab(o)}</span></label>`+
+      (q.type==='flags'&&arr.includes(i)&&o[1]?`<p class="note">${o[1]}</p>`:'')).join('')+'</div>';
+  }
+  return `<fieldset class="q" id="q-${q.id}"><legend>${q.t}</legend>${q.hint?`<p class="hint">${q.hint}</p>`:''}${body}${extra}</fieldset>`;
+}
+
+const LEAD={
+intro:`<h2>開始之前</h2><p class="lead">共六個部分，大約 15 到 25 分鐘，可以隨時跳著填、中途離開。每一部分都可以跳過不想回答的題目。</p>
+<h3>這個工具會做什麼</h3><ul><li>把你的感受整理成摘要，不打分，因為感受沒有對錯。</li><li>用小測驗看你對 HRT 和 SRS 了解多少，答錯的題目會附解釋。</li><li>把 HRT 和 SRS 分開，各畫一張準備度圖：知識、目標、條件、評估四個面向。</li><li>依照你的回答建議下一步。</li></ul>
+<h3>它不會做什麼</h3><ul><li>不會判斷你「是不是真的跨性別」，沒有任何問卷做得到。</li><li>不會給你一個合格或不合格的總分。分數低不代表你不夠格，只代表哪些地方還可以準備。</li><li>不能取代醫生的評估和處方。</li></ul>
+<h3>你的資料</h3><p>答案只存在這個瀏覽器裡，不會上傳到任何地方，也沒有追蹤。用共用電腦的話，填完記得到結果頁按「清除所有答案」。</p>`,
+feel:`<h2>感受探索</h2><p class="lead">這一部分不打分，只會整理成摘要讓你自己看。不需要很痛苦才算數，覺得「這樣才對」的愉悅感一樣重要。</p>`,
+know:`<h2>知識清楚度</h2><p class="lead">每題只能作答一次，選了就會顯示解釋。不知道就照直覺選，這裡的目的是找出還不清楚的地方。前 10 題是 HRT，後 6 題是 SRS。</p>`,
+goal:`<h2>意願與目標</h2><p class="lead">先看你想要哪些改變，再問幾個關於決定的問題。結果頁會把每個改變對應到 HRT、SRS 或其他方式，有些改變其實不需要 HRT 或手術。</p>`,
+real:`<h2>現實條件</h2><p class="lead">支持、安全、費用和就醫管道。這些不是門檻，而是幫你知道要先準備什麼。</p>`,
+health:`<h2>健康提醒</h2><p class="lead">勾選後會顯示原因。這些情況大多不代表不能治療，只是要讓醫生知道，讓方案更安全。</p>`,
+eval:`<h2>醫生通常會看什麼</h2><p class="lead">現在國際上多採用知情同意的方式：重點是你清楚自己要什麼、了解後果、身體能安全進行。</p>`};
+
+/* ---------- scoring ---------- */
+const sc=(id,max)=>has(id)?v(id)/max:0;
+const mp=(id,arr)=>has(id)?arr[v(id)]:0;
+const avg=xs=>xs.reduce((s,x)=>s+x,0)/xs.length;
+const wantN=id=>has(id)?v(id):0;
+
+function scores(){
+  const quiz=p=>{const qs=Q.know.filter(q=>q.p===p);return qs.filter(q=>v(q.id)===q.ans).length/qs.length};
+  const fert=mp('g_fert',[1,1,.4,0]);
+  const hw=Math.max(...['g_breast','g_skin','g_fat','g_bodyhair','g_lib','g_testes'].map(wantN));
+  const wantH=[0,.3,.8,1][hw];
+  const sw=Math.max(wantN('g_gen'),wantN('g_testes')>=2?2:0);
+  const wantS=[0,.2,.7,1][sw];
+  const common=[sc('g_clear',4),sc('g_irrev',4),fert,sc('g_own',4)];
+  const base=[sc('r_sup',4),mp('r_home',[1,.4,0,1]),sc('r_work',4),sc('r_acc',4),sc('r_mh',4),sc('r_stab',4)];
+  const ev=(v('e')||[]).length/5;
+  const mon=mp('g_mon',[0,.3,1,1]);
+  const H={k:quiz('h'),g:avg([wantH,...common]),r:avg([...base,mp('r_ch',[1,.5,0,.3])]),e:ev};
+  const S={k:quiz('s'),g:avg([wantS,...common,mp('g_dil',[1,.4,.1,0])]),r:avg([...base,mp('r_cs',[1,.5,.1,0,.3]),mp('r_rec',[1,.6,0,0])]),e:avg([ev,ev,ev,ev,ev,mon])};
+  const noSRS=wantN('g_gen')<2&&wantN('g_testes')<2&&(v('g_dil')===3||v('r_cs')===3||v('r_rec')===3||has('g_gen'));
+  return{H,S,noSRS};
+}
+const AX=[['k','知識'],['g','目標'],['r','條件'],['e','評估']];
+const lvl=x=>x<.4?'還在起步':x<.7?'部分準備好':'大致準備好';
+
+function radar(H,S,dimS){
+  const W=340,Hh=300,cx=W/2,cy=Hh/2+4,R=105;
+  const pt=(i,r)=>{const t=-Math.PI/2+i*Math.PI/2;return[cx+Math.cos(t)*R*r,cy+Math.sin(t)*R*r]};
+  const ring=r=>AX.map((_,i)=>pt(i,r).join(',')).join(' ');
+  const poly=(o,c)=>`<polygon points="${AX.map(([k],i)=>pt(i,Math.max(o[k],.02)).join(',')).join(' ')}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const lab=AX.map(([,n],i)=>{const[x,y]=pt(i,1.22);return `<text x="${x}" y="${y+5}" text-anchor="middle">${n}</text>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="HRT 與 SRS 準備度雷達圖">
+  ${[.33,.66,1].map(r=>`<polygon points="${ring(r)}" fill="none" stroke="var(--line)"/>`).join('')}
+  ${AX.map((_,i)=>{const[x,y]=pt(i,1);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`}).join('')}
+  <g${dimS?' opacity=".35"':''}>${poly(S,'var(--pink)')}</g>${poly(H,'var(--blue)')}${lab}</svg>`;
+}
+const rows=(o,c)=>'<div class="rows">'+AX.map(([k,n])=>`<div class="r"><span>${n}</span><i><b style="width:${Math.round(o[k]*100)}%;background:${c}"></b></i><span>${Math.round(o[k]*100)}</span></div>`).join('')+'</div>';
+
+/* ---------- needs mapping ---------- */
+const NEEDS=[
+['g_breast','胸部發育',['h','HRT（主要方式）'],['o','隆乳手術（HRT 一到兩年後仍不夠時）']],
+['g_skin','皮膚變軟',['h','HRT']],
+['g_fat','脂肪分佈',['h','HRT（約兩到五年）']],
+['g_bodyhair','體毛變少',['h','HRT 讓毛變細'],['o','雷射或電針更徹底']],
+['g_face','鬍子消失',['o','雷射或電針（HRT 效果有限）']],
+['g_voice','聲音女性化',['o','聲音訓練；嗓音手術（HRT 不改變聲音）']],
+['g_gen','下體外觀',['s','SRS（陰道成形術，或零深度術式）']],
+['g_testes','停止睪固酮',['h','HRT 的抗雄藥可以抑制'],['s','睪丸切除術或 SRS']],
+['g_ffs','臉部輪廓',['o','臉部女性化手術（FFS）'],['h','HRT 只會讓軟組織稍微變柔和']],
+['g_lib','減少勃起和性衝動',['h','HRT']]];
+
+/* ---------- next steps ---------- */
+function nextSteps(sc){
+  const out=[],add=(t,d)=>out.push([t,d]);
+  const flags=(v('h')||[]).filter(i=>i!==11);
+  const F=Q.health[0].opts;
+  if(v('f_safe')===1||v('f_safe')===2)add('先照顧好現在的自己','你提到最近有傷害自己的念頭。轉換的事可以慢慢來，先打上面的專線，或告訴一個你信任的人。');
+  if(v('g_hrt')===2)add('自行用藥中：盡快去抽血','至少檢查雌二醇、睪固酮、肝功能、鉀離子（用螺內酯時）和泌乳素（用環丙孕酮時）。來路不明的藥劑量和成分不一定可靠，有醫生追蹤會安全很多。');
+  if(flags.length)add('把健康提醒帶去給醫生看',flags.map(i=>F[i][0].replace(/^我(的)?/,'')).join('、')+'。這些大多不代表不能治療，但會影響用什麼藥、怎麼給藥。');
+  if([3,4].includes(v('f_id'))||v('f_dur')===0)add('先探索，不用急著決定','可以從可以回頭的方式開始：換打扮、試用新名字和稱呼、在安全的地方以女性身份出門，或找性別友善的心理師聊聊。探索本身不需要任何資格。');
+  if(v('f_id')===2)add('HRT 不一定要全套','非二元的人有些選擇低劑量，或只追求部分變化。可以直接跟醫生說你想要和不想要的改變。');
+  if([2,3].includes(v('g_fert')))add('在開始 HRT 前先決定生育的事','HRT 會讓精子減少而且可能無法恢復，SRS 則是永久的。想保留可能性的話，可以先詢問精子冷凍的費用和流程。');
+  const wrong=Q.know.filter(q=>has(q.id)&&v(q.id)!==q.ans);
+  const blank=Q.know.filter(q=>!has(q.id));
+  if(sc.H.k<.7)add('補上還不清楚的知識',(wrong.length?'答錯的主題：'+[...new Set(wrong.map(q=>q.tp))].join('、')+'。':'')+(blank.length?`還有 ${blank.length} 題沒作答。`:'')+'推薦先讀 MtF.wiki 的用藥部分和 Transfeminine Science。');
+  if(sc.H.r<.5){
+    const d=[];
+    if(sc_(v('r_sup'))<2)d.push('找到至少一個支持你的人，網路上的跨性別社群也算');
+    if([1,2].includes(v('r_home')))d.push('如果家人知道可能有危險，先想好安全計畫：藥放哪、緊急時能去哪裡、誰可以聯絡');
+    if(sc_(v('r_acc'))<2)d.push('找出所在地區願意協助跨性別者的醫院或診所，MtF.wiki 有整理部分地區的資訊');
+    if(sc_(v('r_mh'))<2)d.push('找一個可以談的心理專業人員，不是為了「證明」什麼，而是轉換過程壓力很大');
+    if([2,3].includes(v('r_ch')))d.push('先查清楚當地 HRT 每月大概多少錢，再決定怎麼安排');
+    if(d.length)add('補強現實條件',d.join('；')+'。');
+  }
+  if(wantN('g_face')>=2)add('鬍子可以現在就開始處理','雷射或電針不需要等 HRT，通常要很多次療程。'+(sc.noSRS?'':'如果之後考慮 SRS，術區的除毛也可以一起規劃。'));
+  if(wantN('g_voice')>=2)add('聲音從訓練開始','HRT 不會改變聲音。聲音訓練可以找語言治療師，也有很多免費的教學資源。');
+  if(!sc.noSRS&&(wantN('g_gen')>=2||wantN('g_testes')>=2)){
+    const d=[];
+    if([0,1].includes(v('g_mon'))||[0,3].includes(v('g_hrt')))d.push('多數外科醫生會希望先有至少 6 到 12 個月的 HRT');
+    if(v('g_dil')===2)d.push('如果不能接受長期擴張，可以了解零深度陰道成形術或單純睪丸切除');
+    if([1,2,4].includes(v('r_cs'))||[1,2].includes(v('r_rec')))d.push('提早規劃費用和 6 到 8 週的休養時間');
+    d.push('不同醫院的術式和要求差很多，可以先收集兩三家的資訊比較');
+    add('SRS 的準備',d.join('；')+'。');
+  }
+  if(sc.H.k>=.7&&sc.H.r>=.6&&!flags.length&&v('f_safe')!==1&&v('f_safe')!==2&&![3,4].includes(v('f_id')))
+    add('準備第一次諮詢','把這份摘要帶去。可以問醫生：你們用什麼藥和給藥方式？多久抽一次血？目標濃度是多少？我想要的哪些變化做不到？');
+  return out;
+}
+const sc_=x=>x==null?0:x;
+
+/* ---------- result ---------- */
+function result(){
+  const s=scores();
+  const answered=ALL.filter(q=>q.id!=='age'&&has(q.id)).length,total=ALL.length-1;
+  const need=NEEDS.filter(([id])=>wantN(id)>=2);
+  const parts=(v('f_parts')||[]).map(i=>Q.feel[7].opts[i]);
+  const eu=[v('f_eu1'),v('f_eu2')===5?null:v('f_eu2')].filter(x=>x!=null);
+  const fv=(id,arr)=>has(id)?arr[v(id)]:'未回答';
+  const ns=nextSteps(s);
+  let h=`<h2>你的準備度地圖</h2><p class="lead">已回答 ${answered} / ${total} 題。沒回答的題目在計算時當作 0，所以多填一些會更準。</p>`;
+  if(v('f_safe')===1||v('f_safe')===2)h+=CRISIS;
+  h+=`<div class="map"><div>${radar(s.H,s.S,s.noSRS)}</div><div>
+  <h3 style="margin-top:0"><span class="k-h">HRT</span></h3>${rows(s.H,'var(--blue)')}<p class="lvl">整體：${lvl(avg(Object.values(s.H)))}</p>
+  <div${s.noSRS?' class="dim"':''}><h3><span class="k-s">SRS</span></h3>${rows(s.S,'var(--pink)')}<p class="lvl">${s.noSRS?'從你的回答看，目前沒有 SRS 的需求，這張圖可以先不管。':'整體：'+lvl(avg(Object.values(s.S)))}</p></div></div></div>
+  <p class="disc" style="margin-top:4px">四個面向：知識是測驗答對的比例；目標是你想要的改變和對決定的把握；條件是支持、安全、費用和就醫管道；評估是醫生通常會確認的事項。分數只用來看哪裡還要準備，不是門檻，也沒有經過臨床驗證。</p>`;
+  h+=`<h3>下一步建議</h3><ol class="steps">${ns.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')||'<li>多填一些題目，這裡就會出現建議。</li>'}</ol>`;
+  h+=`<h3>你想要的改變，可以靠什麼達成</h3>`+(need.length?`<div class="scroll"><table class="stack"><thead><tr><th>改變</th><th>方式</th></tr></thead><tbody>${need.map(([id,n,...ws])=>`<tr><td data-l="改變">${n}</td><td data-l="方式">${ws.map(([k,t])=>`<span class="tag ${k==='h'?'h':k==='s'?'s':''}">${k==='h'?'HRT':k==='s'?'手術':'其他'}</span>${t}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="lead">在「目標」頁選了「有點想」或「非常想」的改變會列在這裡。</p>');
+  h+=`<h3>感受摘要</h3><dl class="sum">
+  <dt>身體不適感</dt><dd>${fv('f_body',FREQ)}</dd><dt>被當成男性時的不適</dt><dd>${fv('f_social',FREQ)}</dd>
+  <dt>性別愉悅感</dt><dd>${eu.length?FREQ[Math.round(avg(eu))]:'未回答或還沒試過'}</dd>
+  <dt>持續時間</dt><dd>${fv('f_dur',Q.feel[4].opts)}，${fv('f_stab',Q.feel[5].opts)}</dd>
+  <dt>自我描述</dt><dd>${fv('f_id',Q.feel[6].opts)}</dd><dt>最困擾的地方</dt><dd>${parts.length?parts.join('、'):'未回答'}</dd>
+  <dt>對生活的影響</dt><dd>${fv('f_life',Q.feel[8].opts)}</dd></dl>`;
+  h+=`<div class="bar"><button class="btn ghost" type="button" id="redo">重做知識測驗</button><button class="btn ghost" type="button" id="clear">清除所有答案</button><button class="btn" type="button" id="copy">複製摘要</button></div><p id="msg" class="lead" aria-live="polite"></p>
+  <p class="disc">這份結果整理自 WPATH 照護標準第八版（2022）、Endocrine Society 指南（2017）和歐洲藥品管理局的公開資料，題目由這個工具自行編寫，沒有經過臨床驗證。治療方案請和醫生討論。延伸閱讀：<a href="https://mtf.wiki/">MtF.wiki</a>、<a href="https://transfemscience.org/">Transfeminine Science</a>。</p>`;
+  return h;
+}
+
+function summaryText(){
+  const s=scores(),p=x=>Math.round(x*100);
+  const line=(n,o)=>`${n}：知識 ${p(o.k)}、目標 ${p(o.g)}、條件 ${p(o.r)}、評估 ${p(o.e)}`;
+  const flags=(v('h')||[]).filter(i=>i!==11).map(i=>Q.health[0].opts[i][0]);
+  return ['MtF 自我檢視摘要（非診斷）',line('HRT',s.H),s.noSRS?'SRS：目前沒有需求':line('SRS',s.S),
+  '想要的改變：'+(NEEDS.filter(([id])=>wantN(id)>=2).map(n=>n[1]).join('、')||'未填'),
+  '健康提醒：'+(flags.join('、')||'無'),'','下一步：',...nextSteps(s).map(([t,d],i)=>`${i+1}. ${t}：${d}`)].join('\n');
+}
+
+/* ---------- render ---------- */
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+function done(id){return (Q[id]||[]).some(q=>has(q.id))}
+function render(){
+  const cur=STEPS[st.step].id;
+  nav.innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===st.step?'on':done(s.id)?'done':''}"${i===st.step?' aria-current="step"':''}>${s.n}</button>`).join('');
+  let h=cur==='result'?result():(LEAD[cur]||'')+(Q[cur]||[]).map(qHTML).join('');
+  if(cur==='intro')h+='';
+  if(cur!=='result')h+=`<div class="bar">${st.step?'<button class="btn ghost" type="button" data-go="'+(st.step-1)+'">上一步</button>':'<span></span>'}<button class="btn" type="button" data-go="${st.step+1}">${st.step===STEPS.length-2?'看結果':st.step?'下一步':'開始'}</button></div>`;
+  if(cur!=='result')h+=`<p class="disc">這不是醫療診斷。答案只存在你的瀏覽器裡。</p>`;
+  main.innerHTML=h;
+  nav.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function go(i){st.step=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+  const msg=document.getElementById('msg');
+  if(e.target.id==='copy'){navigator.clipboard.writeText(summaryText()).then(()=>msg.textContent='已複製，可以貼到筆記或帶去給醫生看。',()=>msg.textContent='這個環境不允許複製，可以直接截圖這一頁。')}
+  if(e.target.id==='redo'){Q.know.forEach(q=>delete st.a[q.id]);st.step=2;save();render();window.scrollTo(0,0)}
+  if(e.target.id==='clear'){
+    if(e.target.dataset.sure){st={step:0,a:{}};try{localStorage.removeItem(KEY)}catch(x){}render();window.scrollTo(0,0)}
+    else{e.target.dataset.sure=1;e.target.textContent='再按一次確認清除';}
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target,id=el.dataset.q;if(!id)return;const q=byId(id);
+  if(el.type==='radio')st.a[id]=+el.value;
+  else{
+    let arr=[...document.querySelectorAll(`input[data-q="${id}"]:checked`)].map(x=>+x.value);
+    if(q.none!=null){if(+el.value===q.none&&el.checked)arr=[q.none];else arr=arr.filter(x=>x!==q.none)}
+    st.a[id]=arr;
+  }
+  save();
+  if(q.type!=='scale'){
+    const blk=document.getElementById('q-'+id);
+    blk.outerHTML=qHTML(q);
+    document.getElementById(el.id)?.focus({preventScroll:true});
+  }
+  nav.querySelectorAll('button').forEach((b,i)=>{if(i!==st.step)b.className=done(STEPS[i].id)?'done':''});
+});
+render();
+}
+</script>
+</body>
+</html>
