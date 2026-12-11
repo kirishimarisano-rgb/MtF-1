@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MtF 研究整理</title>
+<meta name="claude:search" content="跨性別女性（MtF）相關醫學研究的中文整理：胸部發育、身體變化、抗雄與雌激素用法、健康風險、心理健康、手術、聲音、生育、後悔與去轉換。每篇附原文出處、研究類型、白話重點和限制，並用常見問題串起相關研究。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eceef0);--mute:light-dark(#5b616a,#a0a7af);
+--line:light-dark(#e2e5e9,#2b3036);--blue:light-dark(#1b77a0,#6cc7f0);--pink:light-dark(#c0466f,#f2a3bb);
+--bf:light-dark(#e7f6fd,#13252e);--pf:light-dark(#fdeef3,#2d1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+header{background:var(--bf)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:.01em}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0 0 8px}
+header p{margin:0 0 8px;max-width:64ch;color:var(--mute)}
+a{color:var(--blue)}
+.lead{color:var(--mute);margin:0 0 20px;max-width:64ch}
+section{border-top:1px solid var(--line)}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:18px;list-style:none;display:flex;gap:10px;align-items:baseline;min-height:44px}
+details.faq summary::before{content:"+";color:var(--pink);font-weight:700;width:1em;flex:none}
+details.faq[open] summary::before{content:"−"}
+details.faq summary::-webkit-details-marker{display:none}
+.faq .a{padding:0 0 18px 1.6em}
+.faq .a p{margin:0 0 10px;max-width:64ch}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.refs button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--blue);border-radius:3px;padding:4px 8px;cursor:pointer;min-height:32px}
+.tools{display:grid;gap:12px;margin:0 0 18px}
+.search{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:36px}
+.chips button.on{background:var(--pf);border-color:var(--pink);font-weight:700}
+.chips button:focus-visible,.refs button:focus-visible,.search:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.count{font-size:15px;color:var(--mute)}
+article{border-top:1px solid var(--line);padding:18px 0 20px}
+article.hl{background:var(--bf);box-shadow:0 0 0 12px var(--bf)}
+article h3{font-size:19px;line-height:1.35;margin:4px 0 2px}
+.orig{font-size:14px;color:var(--mute);margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);color:var(--ink)}
+.tag.d{border-color:var(--blue);color:var(--blue)}
+.tag.c{border-color:var(--pink);color:var(--pink)}
+article ul{margin:10px 0 8px;padding-left:20px}
+article li{margin-bottom:4px}
+.mean{margin:10px 0 6px;padding:10px 14px;border-left:3px solid var(--pink);background:var(--pf);font-size:16px}
+.lim{font-size:15px;color:var(--mute);margin:6px 0 0}
+.lim b{font-weight:600}
+.src{font-size:14px;margin:8px 0 0;color:var(--mute);overflow-wrap:anywhere}
+dl.lv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 16px;margin:8px 0 0}
+dl.lv dt{font-weight:700}dl.lv dd{margin:0;color:var(--mute)}
+.disc{font-size:15px;color:var(--mute)}
+.disc p{margin:0 0 8px;max-width:70ch}
+.btn{font:inherit;font-size:15px;min-height:40px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+@media(max-width:600px){dl.lv{grid-template-columns:minmax(0,1fr)}dl.lv dd{margin-bottom:6px}.faq .a{padding-left:0}}
+@media print{.tools,.refs{display:none}details.faq .a{display:block}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>MtF 研究整理</h1>
+<p>把跨性別女性常想知道的事，和目前的醫學研究對在一起。每篇都附上原文出處、研究是怎麼做的、說了什麼、還有哪裡要小心。</p>
+<p>研究講的是「一群人的平均」，不是你一定會怎樣。看完有想法，帶去和醫生聊聊會最好喵。</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>先從問題開始</h2>
+<p class="lead">點開問題看簡短的整理，再點下面的按鈕跳到那篇研究。</p>
+<div id="faq"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>全部研究</h2>
+<p class="lead">可以用主題篩選，或直接搜尋關鍵字，例如「CPA」「血栓」「聲音」。</p>
+<div class="tools">
+<input class="search" id="q" type="search" placeholder="搜尋標題、重點、期刊⋯" aria-label="搜尋研究">
+<div class="chips" id="cats" role="group" aria-label="主題"></div>
+<div class="count" id="count" aria-live="polite"></div>
+</div>
+<div id="list"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>怎麼看這些研究</h2>
+<p class="lead">每篇都標了研究類型。類型不代表對錯，只是可信的程度和能說明的事情不一樣。大致從比較穩到比較初步：</p>
+<dl class="lv">
+<dt>臨床指南</dt><dd>專家整理大量研究後寫成的建議，醫生通常照這個走。</dd>
+<dt>系統性回顧</dt><dd>把很多篇研究放在一起看。如果原本的研究品質不好，合起來也會受影響。</dd>
+<dt>前瞻性追蹤</dt><dd>先找好一群人，往後一路記錄變化。比較能看出「開始治療之後發生了什麼」。</dd>
+<dt>回溯性資料</dt><dd>回頭翻病歷或資料庫。人數可以很多，但缺的資料補不回來。</dd>
+<dt>問卷調查</dt><dd>一次問很多人，能看出關聯，但看不出誰造成誰。</dd>
+<dt>小型研究</dt><dd>人數少於 50 左右，結果可以參考，但容易有偶然。</dd>
+<dt>病例報告／觀點</dt><dd>一個人的案例或作者的看法，適合提醒「有這種可能」，不能當成定論。</dd>
+</dl>
+</div></section>
+
+<footer class="band"><div class="wrap disc">
+<p>這裡的內容是自己整理的白話摘要，依據各篇論文的摘要寫成，可能有疏漏，也不能取代醫生的判斷。數字請以原文為準，每篇都附了 DOI 連結。</p>
+<p>大部分研究來自歐美，用的藥物和劑量不一定和你所在的地方一樣。DIY 用藥的人尤其要記得：研究裡的人都有定期抽血和醫生追蹤。</p>
+<p>收錄的研究截至 2025 年，之後會繼續補充。如果想整理自己的狀況，可以搭配 <a href="../selfcheck/index.html">MtF 自我檢視</a> 一起用。</p>
+<p><button class="btn" id="theme" type="button">切換深淺色</button></p>
+</div></footer>
+
+<script>
+const CATS={guide:'指南',breast:'胸部',body:'身體變化',drug:'藥物與劑量',risk:'健康風險',mind:'心理健康',surg:'手術',voice:'聲音',fert:'生育',life:'轉換與生活'};
+
+const S=[
+{id:'soc8',c:'guide',t:'WPATH 照護標準第 8 版（SOC8）',o:'Standards of Care for the Health of Transgender and Gender Diverse People, Version 8',a:'Coleman E, et al.',y:2022,j:'Int J Transgend Health',doi:'10.1080/26895269.2022.2100644',d:'臨床指南',n:'',
+f:['世界跨性別健康專業協會（WPATH）2022 年的新版照護標準，取代 2012 年的第 7 版。','涵蓋評估、荷爾蒙、手術、聲音、心理健康、生育等章節，是現在多數醫生參考的基準。','對成人的方向是：確認性別不一致持續存在、能理解並同意治療、其他健康問題已經照顧好，就可以開始荷爾蒙或手術。'],
+m:'自我檢視裡「醫生通常會看什麼」那一部分，就是照這份整理的。',l:'它是給醫療人員的建議，各國實際的流程和法規還是會不一樣。'},
+{id:'es17',c:'guide',t:'內分泌學會臨床指南（2017）',o:'Endocrine Treatment of Gender-Dysphoric/Gender-Incongruent Persons: An Endocrine Society Clinical Practice Guideline',a:'Hembree WC, et al.',y:2017,j:'J Clin Endocrinol Metab',doi:'10.1210/jc.2017-01658',d:'臨床指南',n:'',
+f:['美國內分泌學會針對荷爾蒙治療寫的指南，用 GRADE 方法標出每條建議的證據強度。','荷爾蒙治療的兩個目標：壓低原本的性荷爾蒙，並把荷爾蒙維持在想要的性別的正常範圍。','建議由受過訓練的醫生評估，並在治療期間持續追蹤。'],
+m:'開始 HRT 之後要定期抽血、看數值，主要的依據就是這份。',l:'是 2017 年的版本，之後有些藥物（例如低劑量 CPA）的研究已經更新。'},
+
+{id:'blok18',c:'breast',t:'開始 HRT 一年後的胸部發育',o:'Breast Development in Transwomen After 1 Year of Cross-Sex Hormone Therapy: Results of a Prospective Multicenter Study',a:'de Blok CJM, et al.',y:2018,j:'J Clin Endocrinol Metab',doi:'10.1210/jc.2017-01927',d:'前瞻性追蹤',n:'229 人',
+f:['一年後，胸圍和胸下圍的差距平均增加 7.9 公分。','近一半（48.7%）的人一年後還小於 AAA 罩杯。','主要的發育發生在前 6 個月。','血中雌二醇比較高的人，胸部並沒有長得比較多。'],
+m:'第一年長得不多是很常見的，不代表你「沒效」。把雌激素拉得更高，也不一定會長得更多。',l:'只追蹤一年，之後還會繼續長（見下一篇三年追蹤）。參加者來自歐洲三家診所。'},
+{id:'blok21',c:'breast',t:'HRT 三年的胸部發育',o:'Sustained Breast Development and Breast Anthropometric Changes in 3 Years of Gender-Affirming Hormone Treatment',a:'de Blok CJM, et al.',y:2021,j:'J Clin Endocrinol Metab',doi:'10.1210/clinem/dgaa841',d:'前瞻性追蹤',n:'69 人',
+f:['用 3D 掃描量體積，三年內每邊平均增加約 72 毫升，最後約 100 毫升。','三年期間都還在持續長，不是第一年就停住。','跨性別女性的胸部位置，平均比順性別女性更偏外側、偏下方。','雖然體積不大，大多數人對發育結果是滿意的。'],
+m:'胸部發育是以「年」為單位慢慢來的。胸型位置偏外是常見的骨架差異，不是做錯什麼。',l:'人數不多，而且只來自荷蘭一家診所。'},
+{id:'reisman19',c:'breast',t:'從順性別女性的發育看跨性別女性的胸部',o:'A Review of Breast Development in Cisgender Women and Implications for Transgender Women',a:'Reisman T, Goldstein Z, Safer JD.',y:2019,j:'Endocr Pract',doi:'10.4158/EP-2019-0183',d:'文獻回顧',n:'',
+f:['整理青春期胸部發育需要的荷爾蒙路徑，以及跨性別女性目前的相關研究。','胸部組織在出生前不分男女都一樣，青春期靠雌激素開始發育。','雌激素搭配抗雄，可以幫助跨性別女性達到胸部發育的目標。'],
+m:'可以幫你理解為什麼 HRT 的胸部發育和青春期有點像，也需要時間。',l:'是敘述性回顧，不是系統性回顧，沒有新的資料。'},
+
+{id:'klaver18',c:'body',t:'HRT 一年後脂肪分布和體型的變化',o:'Changes in regional body fat, lean body mass and body shape in trans persons using cross-sex hormonal therapy',a:'Klaver M, et al.',y:2018,j:'Eur J Endocrinol',doi:'10.1530/EJE-17-0496',d:'前瞻性追蹤',n:'179 位跨性別女性',
+f:['一年後，腿部脂肪增加約 42%，臀部約 34%，腹部約 18%。','臀圍平均增加 3.2 公分，腰臀比下降。','整體來說，脂肪分布變得比較偏女性。'],
+m:'臀腿變圓是會發生的，但一年的變化幅度不大，骨架本身不會改變。',l:'只看第一年。'},
+{id:'giltay00',c:'body',t:'雌激素和抗雄對毛髮與皮膚出油的影響',o:'Effects of sex steroid deprivation/administration on hair growth and skin sebum production in transsexual males and females',a:'Giltay EJ, Gooren LJ.',y:2000,j:'J Clin Endocrinol Metab',doi:'10.1210/jcem.85.8.6710',d:'小型研究',n:'21 位跨性別女性',
+f:['用雌激素加抗雄後，毛髮生長和皮膚出油都減少了。','毛髮變細在 4 個月左右就到達最大幅度。','臉部毛髮雖然長得比較慢，但還是會繼續長。'],
+m:'鬍子通常不會因為 HRT 消失，很多人需要雷射或電針除毛。',l:'人數少，研究年代較早。'},
+{id:'wiepjes17',c:'body',t:'HRT 一年後的骨密度',o:'Bone Mineral Density Increases in Trans Persons After 1 Year of Hormonal Treatment',a:'Wiepjes CM, et al.',y:2017,j:'J Bone Miner Res',doi:'10.1002/jbmr.3102',d:'前瞻性追蹤',n:'231 位跨性別女性',
+f:['用 CPA 加雌二醇一年後，腰椎骨密度增加約 3.7%，髖部和股骨頸也有小幅增加。'],
+m:'有足夠雌激素時，骨頭是被保護的。反過來說，只用抗雄、雌激素不夠，才是骨質要擔心的情況。',l:'只看第一年，沒有看骨折。'},
+
+{id:'kuijpers21',c:'drug',t:'CPA 最低有效劑量',o:'Toward a Lowest Effective Dose of Cyproterone Acetate in Trans Women: Results From the ENIGI Study',a:'Kuijpers SME, et al.',y:2021,j:'J Clin Endocrinol Metab',doi:'10.1210/clinem/dgab427',d:'前瞻性追蹤',n:'882 人',
+f:['只用雌激素、不用 CPA 時，睪固酮平均約 5.5 nmol/L。','CPA 每天 10、25、50、100 毫克，都能把睪固酮壓到 2 nmol/L 以下，效果差不多。','劑量越高，泌乳激素越高，好膽固醇（HDL）越低。','結論：每天 10 毫克就夠，副作用也比較少。'],
+m:'CPA 不是吃越多越好。如果你在吃 CPA，可以和醫生聊聊能不能用比較低的劑量。',l:'觀察性研究，不是隨機分組。'},
+{id:'zohar21',c:'drug',t:'低劑量 CPA 對跨性別女性的效果',o:'Low-Dose Cyproterone Acetate Treatment for Transgender Women',a:'Even Zohar N, et al.',y:2021,j:'J Sex Med',doi:'10.1016/j.jsxm.2021.04.008',d:'回溯性資料',n:'64 人',
+f:['比較每天 10–20 毫克和 50–100 毫克的 CPA。','兩組的睪固酮都壓得一樣低。','高劑量組的泌乳激素上升明顯更多。'],
+m:'和上一篇的方向一致：低劑量 CPA 效果相同，可能更安全。',l:'人數少，回溯性設計，追蹤約一年。'},
+{id:'angus19',c:'drug',t:'CPA 和螺內酯，哪個比較能降睪固酮',o:'Cyproterone acetate or spironolactone in lowering testosterone concentrations for transgender individuals receiving oestradiol therapy',a:'Angus L, et al.',y:2019,j:'Endocr Connect',doi:'10.1530/EC-19-0272',d:'回溯性資料',n:'114 人',
+f:['只用雌二醇的人，睪固酮中位數約 10.5 nmol/L。','加 CPA 的人約 0.8 nmol/L，加螺內酯的人約 2.0 nmol/L。','螺內酯主要是擋住睪固酮的作用，不一定會讓數值下降，所以哪一種「女性化效果」比較好還不清楚。'],
+m:'吃螺內酯的人，睪固酮數值看起來偏高不一定代表沒效，判讀要和醫生一起看。',l:'橫斷面資料，各組人數少，劑量不統一。'},
+{id:'neyman19',c:'drug',t:'比卡魯胺用在跨性別女性青少年',o:'Bicalutamide as an Androgen Blocker With Secondary Effect of Promoting Feminization in Male-to-Female Transgender Adolescents',a:'Neyman A, Fuqua JS, Eugster EA.',y:2019,j:'J Adolesc Health',doi:'10.1016/j.jadohealth.2018.10.296',d:'小型研究',n:'23 位青少年',
+f:['保險不給付青春期阻斷劑時，改用比卡魯胺每天 50 毫克。','只用比卡魯胺的 13 人裡，84.6% 在 6 個月內開始胸部發育。'],
+m:'比卡魯胺確實有人在用，但研究很少，而且對象是青少年。',l:'回溯性、人數少，沒有成人資料。'},
+{id:'wilde24',c:'drug',t:'比卡魯胺造成肝損傷的案例',o:'Bicalutamide-Induced Hepatotoxicity in a Transgender Male-to-Female Adolescent',a:'Wilde B, et al.',y:2024,j:'J Adolesc Health',doi:'10.1016/j.jadohealth.2023.08.024',d:'病例報告',n:'1 人',
+f:['報告一位使用比卡魯胺的跨性別女性青少年發生藥物性肝損傷。'],
+m:'用比卡魯胺的話，定期檢查肝功能很重要，特別是自己用藥的時候。',l:'單一案例，不能估計發生的機率。'},
+{id:'prior19',c:'drug',t:'主張在 HRT 裡加入黃體酮',o:'Progesterone Is Important for Transgender Women\'s Therapy—Applying Evidence for the Benefits of Progesterone in Ciswomen',a:'Prior JC.',y:2019,j:'J Clin Endocrinol Metab',doi:'10.1210/jc.2018-01777',d:'觀點',n:'',
+f:['作者認為黃體酮可能幫助女性化、降低睪固酮、讓胸部發育更完整、改善睡眠，也可能對骨頭和心血管有好處。','這些推論主要來自順性別女性的研究和作者的臨床經驗。'],
+m:'網路上「加黃體酮胸部會更好」的說法，常常引用這篇。但它是觀點，不是實驗結果。',l:'作者自己也說需要更多研究。可以搭配下一篇一起看。'},
+{id:'nolan22',c:'drug',t:'低劑量黃體酮對睡眠、情緒和胸部的影響',o:'Effects of low-dose oral micronised progesterone on sleep, psychological distress, and breast development in transgender individuals undergoing feminising hormone therapy',a:'Nolan BJ, et al.',y:2022,j:'Endocr Connect',doi:'10.1530/EC-22-0170',d:'小型研究',n:'42 人',
+f:['在原本的雌二醇之外加上每天 100 毫克口服黃體酮，和沒加的人比較 3 個月。','睡眠品質、心理壓力、胸部發育分期，兩組都沒有差別。','有一位加了之後心理壓力明顯變差，停藥後改善。'],
+m:'目前沒有證據說黃體酮一定有幫助，每個人的反應也不一樣。如果加了之後覺得情緒變差，記得告訴醫生。',l:'只有 3 個月，人數少，劑量低，不是隨機分組。'},
+{id:'doll22',c:'drug',t:'雌二醇舌下含服和口服的血中濃度',o:'Pharmacokinetics of Sublingual Versus Oral Estradiol in Transgender Women',a:'Doll E, et al.',y:2022,j:'Endocr Pract',doi:'10.1016/j.eprac.2021.11.081',d:'小型研究',n:'10 人',
+f:['同樣 1 毫克，舌下含服的雌二醇最高約 144 pg/mL，1 小時就到頂；口服最高約 35 pg/mL，8 小時才到頂。','舌下含服 8 小時內的總量約是口服的 1.8 倍。','舌下的濃度起伏很大，可能需要一天分好幾次吃。'],
+m:'舌下含服的抽血數字很看「什麼時候抽」。抽血前記得告訴醫生你最後一次含藥的時間。',l:'只給一次藥、只有 10 人，看不出長期效果和安全性。'},
+{id:'cirrincione21',c:'drug',t:'不同雌二醇用法的雌酮濃度',o:'Sublingual Estradiol Is Associated with Higher Estrone Concentrations than Transdermal or Injectable Preparations in Transgender Women and Gender Nonbinary Adults',a:'Cirrincione LR, et al.',y:2021,j:'LGBT Health',doi:'10.1089/lgbt.2020.0249',d:'問卷調查',n:'93 人',
+f:['比較舌下含服、貼片、注射三種雌二醇用法，至少使用 12 個月的人。','舌下含服的人，雌酮（另一種雌激素）明顯比貼片和注射高。'],
+m:'不同用法在身體裡的樣子不太一樣。雌酮偏高的臨床意義目前還不清楚。',l:'橫斷面資料，沒有看健康結果。'},
+
+{id:'getahun18',c:'risk',t:'荷爾蒙治療與血栓、中風、心肌梗塞',o:'Cross-sex Hormones and Acute Cardiovascular Events in Transgender Persons: A Cohort Study',a:'Getahun D, et al.',y:2018,j:'Ann Intern Med',doi:'10.7326/M17-2785',d:'回溯性資料',n:'2842 位跨性別女性',
+f:['和順性別男女相比，跨性別女性靜脈血栓的風險比較高：8 年內每 1000 人約多 14–17 人。','整體來看，中風和心肌梗塞的發生率和對照組差不多。','追蹤期間才開始用荷爾蒙的人，血栓和中風的差異更明顯。'],
+m:'血栓是 HRT 最需要知道的風險。抽菸、久坐、肥胖、手術前後都會讓風險變高，這些是可以一起注意的。',l:'用病歷碼判斷，不知道每個人實際用什麼藥、在哪裡拿藥。'},
+{id:'totaro21',c:'risk',t:'女性化荷爾蒙治療的血栓發生率',o:'Risk of Venous Thromboembolism in Transgender People Undergoing Hormone Feminizing Therapy: A Prevalence Meta-Analysis and Meta-Regression Study',a:'Totaro M, et al.',y:2021,j:'Front Endocrinol',doi:'10.3389/fendo.2021.741866',d:'系統性回顧',n:'18 篇研究，11542 人',
+f:['合計起來，使用女性化荷爾蒙的人約 2% 曾發生靜脈血栓。','各研究之間差異很大。'],
+m:'2% 是很多研究的平均，用的藥和劑量都不同，你的風險要看自己的狀況。',l:'研究之間的異質性很高，比較早的研究常用現在已經少用的藥。'},
+{id:'blok19',c:'risk',t:'荷爾蒙治療與乳癌',o:'Breast cancer risk in transgender people receiving hormone treatment: nationwide cohort study in the Netherlands',a:'de Blok CJM, et al.',y:2019,j:'BMJ',doi:'10.1136/bmj.l1652',d:'回溯性資料',n:'2260 位跨性別女性',
+f:['發現 15 例乳癌，中位數是用荷爾蒙 18 年後。','風險比順性別男性高很多，但仍低於順性別女性（約是三成）。','作者認為照順性別女性的乳癌篩檢建議做就夠了。'],
+m:'長了胸部就要像其他女性一樣注意乳房健康，到了年紀就去做篩檢。',l:'病例數少，只有荷蘭一家診所的資料。'},
+{id:'denie20',c:'risk',t:'荷爾蒙治療與前列腺癌',o:'Prostate Cancer Incidence under Androgen Deprivation: Nationwide Cohort Study in Trans Women Receiving Hormone Treatment',a:'de Nie I, et al.',y:2020,j:'J Clin Endocrinol Metab',doi:'10.1210/clinem/dgaa412',d:'回溯性資料',n:'2281 人',
+f:['中位數追蹤 14 年，發現 6 例前列腺癌。','風險約是一般男性的五分之一。','做了陰道成形手術，前列腺還是會留著。'],
+m:'風險低很多，但不是零。年紀大了還是要記得前列腺的存在，告訴醫生你的狀況。',l:'病例很少。'},
+{id:'weill21',c:'risk',t:'高劑量 CPA 與腦膜瘤',o:'Use of high dose cyproterone acetate and risk of intracranial meningioma in women: cohort study',a:'Weill A, et al.',y:2021,j:'BMJ',doi:'10.1136/bmj.n37',d:'回溯性資料',n:'約 25 萬人',
+f:['法國全國資料，主要是因為多毛等原因使用高劑量 CPA 的女性。','前 6 個月累積超過 3 公克的人，腦膜瘤風險約是對照組的 6.6 倍；累積超過 60 公克約 21.7 倍。','停藥一年後，風險明顯下降。','另外分析了約 1 萬名跨性別女性，也觀察到腦膜瘤風險偏高。'],
+m:'這是 CPA 最需要知道的風險，而且和累積劑量很有關係。搭配上面的低劑量研究，現在很多醫生會用比較低的 CPA 劑量。',l:'研究對象用的是高劑量（每天 50–100 毫克），低劑量的長期風險還需要更多資料。'},
+{id:'blok21m',c:'risk',t:'五十年來跨性別者的死亡率',o:'Mortality trends over five decades in adult transgender people receiving hormone treatment',a:'de Blok CJM, et al.',y:2021,j:'Lancet Diabetes Endocrinol',doi:'10.1016/S2213-8587(21)00185-6',d:'回溯性資料',n:'2927 位跨性別女性',
+f:['跨性別女性的死亡率約是一般男性的 1.8 倍、一般女性的 2.8 倍。','主要原因是心血管疾病、肺癌、HIV 相關疾病和自殺。','作者認為這些原因看不出和荷爾蒙本身有直接關係。'],
+m:'比起荷爾蒙，抽菸、慢性病、心理健康和社會處境的影響更大。照顧好這些和 HRT 一樣重要。',l:'觀察性研究，看不出因果。資料橫跨很多年代，治療方式變化很大。'},
+
+{id:'baker21',c:'mind',t:'荷爾蒙治療、心理健康與生活品質',o:'Hormone Therapy, Mental Health, and Quality of Life Among Transgender People: A Systematic Review',a:'Baker KE, et al.',y:2021,j:'J Endocr Soc',doi:'10.1210/jendso/bvab011',d:'系統性回顧',n:'20 篇研究',
+f:['荷爾蒙治療和生活品質提升、憂鬱和焦慮減少有關。','不同性別認同、不同年齡的結果都差不多。','對自殺的影響，資料不夠，無法下結論。'],
+m:'很多人開始 HRT 後覺得心情比較好，研究也大致支持這一點。但 HRT 不是心理治療的替代品。',l:'作者說證據確定性有限：研究多數有偏差風險、人數少，也很難和其他支持分開看。'},
+{id:'tordoff22',c:'mind',t:'青少年接受性別肯定醫療後的心理健康',o:'Mental Health Outcomes in Transgender and Nonbinary Youths Receiving Gender-Affirming Care',a:'Tordoff DM, et al.',y:2022,j:'JAMA Netw Open',doi:'10.1001/jamanetworkopen.2022.0978',d:'前瞻性追蹤',n:'104 位 13–20 歲青少年',
+f:['一年內開始青春期阻斷或荷爾蒙的人，憂鬱的機率低約 60%，有自傷或自殺念頭的機率低約 73%。','焦慮則沒有差別。'],
+m:'對年輕的跨性別者來說，及時得到照顧可能有幫助。',l:'對象是青少年，追蹤只有一年，不是隨機分組。'},
+{id:'wiepjes20',c:'mind',t:'跨性別者自殺死亡的趨勢',o:'Trends in suicide death risk in transgender people: results from the Amsterdam Cohort of Gender Dysphoria study (1972–2017)',a:'Wiepjes CM, et al.',y:2020,j:'Acta Psychiatr Scand',doi:'10.1111/acps.13164',d:'回溯性資料',n:'8263 人',
+f:['跨性別女性的自殺死亡率隨年代下降。','但跨性別者的自殺風險仍高於一般人口。','自殺發生在轉換的每個階段，不只是開始之前。'],
+m:'轉換不是一次解決所有事情，路上每個階段都值得被好好陪伴。如果你現在很難受，可以找專線或信任的人聊聊。',l:'只有荷蘭一家診所，看不出原因。'},
+{id:'mezza24',c:'life',t:'少數壓力與心理健康',o:'Minority stress and mental health in European transgender and gender diverse people: A systematic review of quantitative studies',a:'Mezza F, et al.',y:2024,j:'Clin Psychol Rev',doi:'10.1016/j.cpr.2023.102358',d:'系統性回顧',n:'30 篇研究',
+f:['被歧視、被拒絕這類外來壓力，和心理健康變差的關係最明確。','自尊、自我認同的驕傲感、進行轉換、社會支持，都能緩衝這些壓力。','隱藏身分和心理健康的關係不明顯。'],
+m:'心裡難受很多時候不是你「太脆弱」，而是環境給的壓力。找到願意支持你的人，真的有用。',l:'大多是橫斷面研究，看不出因果。'},
+
+{id:'bustos21',c:'surg',t:'性別肯定手術後的後悔比例',o:'Regret after Gender-affirmation Surgery: A Systematic Review and Meta-analysis of Prevalence',a:'Bustos VP, et al.',y:2021,j:'Plast Reconstr Surg Glob Open',doi:'10.1097/GOX.0000000000003477',d:'系統性回顧',n:'27 篇研究，7928 人',
+f:['合計起來，手術後後悔的比例約 1%。'],
+m:'大多數人不後悔，但「後悔」很難量，研究用的問卷也不統一。想清楚自己要什麼，仍然是最重要的一步。',l:'各研究定義和追蹤時間不同，失聯的人可能沒被算進去。'},
+{id:'wiepjes18',c:'surg',t:'阿姆斯特丹 43 年的就診、治療與後悔',o:'The Amsterdam Cohort of Gender Dysphoria Study (1972–2015): Trends in Prevalence, Treatment, and Regrets',a:'Wiepjes CM, et al.',y:2018,j:'J Sex Med',doi:'10.1016/j.jsxm.2018.01.016',d:'回溯性資料',n:'6793 人',
+f:['就診人數從 1980 年每年 34 人，增加到 2015 年的 686 人。','做了性腺切除的跨性別女性裡，0.6% 被記錄為後悔。','後悔的比例沒有隨年代增加。'],
+m:'和上一篇一樣，後悔的人很少，而且沒有越來越多。',l:'只算有回到診所、被記錄下來的後悔。'},
+{id:'almazan21',c:'surg',t:'性別肯定手術與心理健康',o:'Association Between Gender-Affirming Surgeries and Mental Health Outcomes',a:'Almazan AN, Keuroghlian AS.',y:2021,j:'JAMA Surg',doi:'10.1001/jamasurg.2021.0952',d:'問卷調查',n:'約 2 萬人',
+f:['比較兩年以上前做過手術的人，和想做但還沒做的人。','做過手術的人，過去一個月嚴重心理困擾的機率比較低（調整後勝算比 0.58）。'],
+m:'對想要手術的人來說，手術可能和比較好的心理狀態有關。',l:'是一次性的網路問卷，看不出因果，也可能有選擇偏差。'},
+{id:'dreher18',c:'surg',t:'陰道成形手術的併發症',o:'Complications of the neovagina in male-to-female transgender surgery: A systematic review and meta-analysis with discussion of management',a:'Dreher PC, et al.',y:2018,j:'Clin Anat',doi:'10.1002/ca.23001',d:'系統性回顧',n:'13 篇研究，1684 人',
+f:['整體併發症比例約 32.5%，因為非外觀原因再次手術的約 21.7%。','最常見的是尿道口狹窄（約 14.4%）。','傷口感染會增加其他癒合問題的風險。'],
+m:'下面的手術不是一次就結束，可能需要修補，術後照顧（包括擴張）很重要。選擇有經驗的醫生和團隊會差很多。',l:'納入的研究技術差異大、紀錄標準不一，作者自己也說很難準確評估。'},
+{id:'kloer21',c:'surg',t:'陰道成形手術後的性健康',o:'Sexual health after vaginoplasty: A systematic review',a:'Kloer C, et al.',y:2021,j:'Andrology',doi:'10.1111/andr.13022',d:'系統性回顧',n:'140 篇研究，6953 人',
+f:['術後能達到高潮的比例，各研究從 17% 到 100%，中位數約 80%。','對整體性生活滿意的比例中位數約 81%。','最常見的困擾是性交疼痛。'],
+m:'大多數人術後仍有性感覺，但結果差異很大，可以多問醫生的經驗和數據。',l:'研究方法很不一致，大多是觀察性研究。'},
+{id:'morrison16',c:'surg',t:'臉部女性化手術（FFS）文獻回顧',o:'Facial Feminization: Systematic Review of the Literature',a:'Morrison SD, et al.',y:2016,j:'Plast Reconstr Surg',doi:'10.1097/PRS.0000000000002171',d:'系統性回顧',n:'15 篇研究，1121 人',
+f:['回報的併發症很少，滿意度很高。','但納入的全是回溯性研究或病例系列，大多沒有用標準化的方式評估滿意度。'],
+m:'FFS 的滿意度看起來不錯，但當時的研究品質還不夠好。',l:'證據品質偏低。'},
+{id:'morrison20',c:'surg',t:'臉部女性化手術後的生活品質',o:'Prospective Quality-of-Life Outcomes after Facial Feminization Surgery: An International Multicenter Study',a:'Morrison SD, et al.',y:2020,j:'Plast Reconstr Surg',doi:'10.1097/PRS.0000000000006837',d:'前瞻性追蹤',n:'66 人',
+f:['術前大家覺得最男性化的部位是眉骨、下顎、下巴。','臉部女性化評分從術前 47.2 分升到術後半年以上的 80.6 分。','改善在術後 1 個月就出現，半年後仍然穩定。'],
+m:'如果臉是讓你最在意的地方，FFS 可能對日常感受幫助很大。',l:'人數不多，沒有對照組。'},
+
+{id:'leung18',c:'voice',t:'別人怎麼從聲音判斷性別',o:'Voice, Articulation, and Prosody Contribute to Listener Perceptions of Speaker Gender: A Systematic Review and Meta-Analysis',a:'Leung Y, Oates J, Chan SP.',y:2018,j:'J Speech Lang Hear Res',doi:'10.1044/2017_JSLHR-S-17-0067',d:'系統性回顧',n:'38 篇研究',
+f:['說話的音高大約解釋了 41.6% 的性別判斷。','共鳴、音量、咬字、語調也都有關係。','說話速度和重音則沒有明顯關係。'],
+m:'音高很重要，但不是全部。只練高音不練共鳴，聽起來常常會不自然。',l:'納入的研究偏差風險高。'},
+{id:'lanham25',c:'voice',t:'聲音女性化的效果與滿意度',o:'Efficacy and Patient Satisfaction in Voice Feminization Procedures: A Systematic Review and Meta-Analysis',a:'Lanham K, et al.',y:2025,j:'Otolaryngol Head Neck Surg',doi:'10.1002/ohn.1173',d:'系統性回顧',n:'24 篇研究，893 人',
+f:['聲音訓練和聲帶手術都能提高說話的音高。','音高的改善和生活品質的提升高度相關。'],
+m:'HRT 不會改變已經變聲的聲音，想改變的話要靠練習或手術。先從聲音訓練開始，是比較沒有風險的做法。',l:'研究方法有限，新的手術方式還無法評估。'},
+{id:'lorimer25',c:'voice',t:'聲音與溝通訓練的效果',o:'The Efficacy of Gender-Affirming Voice and Communication Therapy—A Systematic Review',a:'Lorimer G, Rutter B.',y:2025,j:'J Voice',doi:'10.1016/j.jvoice.2025.01.014',d:'系統性回顧',n:'8 篇研究',
+f:['只看非手術的聲音訓練，而且要有本人自評。','8 篇研究都顯示訓練後，聲學數據、聽者的判斷、自己的感受都有改善。'],
+m:'練習是有用的，而且不只是音高數字變了，自己的感覺也會變好。',l:'研究數量少。'},
+
+{id:'denie23',c:'fert',t:'停 HRT 後精子恢復',o:'Successful restoration of spermatogenesis following gender-affirming hormone therapy in transgender women',a:'de Nie I, et al.',y:2023,j:'Cell Rep Med',doi:'10.1016/j.xcrm.2022.100858',d:'小型研究',n:'9 人',
+f:['9 位為了生育而停用荷爾蒙的跨性別女性，都重新找到可用的精子。','過去常說 HRT 一定會造成永久不孕，這個說法可能不完全正確。'],
+m:'停藥後有機會恢復，但要停藥一段時間，身體也可能出現你不喜歡的變化。想要小孩的話，開始 HRT 前先凍精是最穩的。',l:'只有 9 人，需要更大的研究確認。'},
+{id:'adeleye19',c:'fert',t:'用過荷爾蒙的跨性別女性的精液品質',o:'Semen Parameters Among Transgender Women With a History of Hormonal Treatment',a:'Adeleye AJ, et al.',y:2019,j:'Urology',doi:'10.1016/j.urology.2018.10.005',d:'小型研究',n:'28 人',
+f:['正在用荷爾蒙時取的精液，各項數值都明顯偏低。','停藥後取的精液，和從沒用過荷爾蒙的人差不多。'],
+m:'和上一篇方向一致。生育的打算最好在開始 HRT 前就想好。',l:'人數少，回溯性資料。'},
+
+{id:'turban21',c:'life',t:'「去轉換」的原因',o:'Factors Leading to "Detransition" Among Transgender and Gender Diverse People in the United States: A Mixed-Methods Analysis',a:'Turban JL, et al.',y:2021,j:'LGBT Health',doi:'10.1089/lgbt.2020.0437',d:'問卷調查',n:'17151 位曾經轉換的人',
+f:['13.1% 的人說曾經「去轉換」過，也就是回到出生時的性別生活，包括暫時的。','其中 82.5% 提到至少一個外在原因，最常見的是家人壓力和社會歧視。','15.9% 提到內在原因，例如性別認同有變化或不確定。'],
+m:'「去轉換」大多不是因為後悔，而是環境太辛苦。很多人之後也會再回到轉換的路上。',l:'網路問卷，不是隨機抽樣。「去轉換」的定義很廣。'}
+];
+
+const FAQ=[
+{q:'胸部大概會長多少？要多久？',a:['第一年長得不多是很常見的：一年後近一半的人還小於 AAA 罩杯，而且主要在前半年長。但三年追蹤顯示胸部會持續慢慢長，大多數人對結果滿意。','血中雌二醇拉得更高，並沒有長得更多。黃體酮目前也沒有證據說一定有幫助。'],r:['blok18','blok21','reisman19','nolan22']},
+{q:'CPA 要吃多少？安全嗎？',a:['研究發現每天 10 毫克的 CPA 就能把睪固酮壓得和高劑量一樣低，副作用比較少。','CPA 最需要知道的風險是腦膜瘤，和累積劑量很有關係，停藥後會下降。所以「夠用就好」是現在的方向。'],r:['kuijpers21','zohar21','weill21','angus19']},
+{q:'HRT 有哪些健康風險？',a:['最需要知道的是靜脈血栓。乳癌風險比順性別男性高、但比順性別女性低；前列腺癌風險反而下降。','跨性別女性整體死亡率偏高，但主要原因是心血管、肺癌、HIV 和自殺，看不出是荷爾蒙本身造成的。不抽菸、定期抽血檢查，是能自己做的保護。'],r:['getahun18','totaro21','blok19','denie20','blok21m']},
+{q:'HRT 會讓心情變好嗎？',a:['系統性回顧發現 HRT 和生活品質提升、憂鬱焦慮減少有關，但研究品質還不夠好。','環境的壓力（歧視、被拒絕）對心理健康影響很大，社會支持和自我肯定可以緩衝。'],r:['baker21','tordoff22','mezza24','wiepjes20']},
+{q:'會不會後悔？',a:['手術後後悔的比例大約 1%，荷蘭 40 多年的資料裡，性腺切除後後悔的跨性別女性約 0.6%，而且沒有越來越多。','曾經「去轉換」的人，大多是因為家人壓力或社會歧視，不是因為後悔自己的性別。'],r:['bustos21','wiepjes18','turban21']},
+{q:'吃了 HRT 還能有小孩嗎？',a:['用荷爾蒙的時候精子會明顯減少。小型研究發現停藥後有機會恢復，但人數很少。','如果有想要小孩的可能，開始 HRT 前先凍精是最穩的做法。'],r:['denie23','adeleye19']},
+{q:'HRT 會讓聲音變高嗎？',a:['不會。已經變聲的聲音，雌激素幾乎改變不了，想改變要靠聲音訓練或手術。','別人判斷性別時，音高只占一部分，共鳴和語調也很重要。聲音訓練對聲音和自己的感受都有幫助。'],r:['leung18','lorimer25','lanham25','soc8']},
+{q:'下面的手術結果怎麼樣？',a:['陰道成形手術的併發症不算少，約三成會有某種併發症，常見的是尿道口狹窄，也有人需要修補。','大多數人術後仍能有高潮、對性生活滿意，做過手術的人心理困擾也比較少。選擇經驗多的團隊，術後照顧做好，差別會很大。'],r:['dreher18','kloer21','almazan21','bustos21']},
+{q:'雌二醇用舌下、口服、貼片有什麼差別？',a:['舌下含服濃度上升快、也降得快，抽血的數字很看抽血時間；口服比較平穩但吸收少。','不同用法在身體裡的雌激素組成也不太一樣，但哪一種「效果比較好」目前沒有定論。'],r:['doll22','cirrincione21']},
+{q:'身體、皮膚、毛髮會怎麼變？',a:['一年內脂肪會往臀腿移動，腰臀比下降；皮膚出油變少，體毛變細。臉上的鬍子通常還是會繼續長，很多人需要除毛。','只要雌激素足夠，骨密度是被保護的。'],r:['klaver18','giltay00','wiepjes17']},
+{q:'比卡魯胺可以用嗎？',a:['有少數研究用在青少年，多數人在半年內開始胸部發育。','但研究很少，而且有肝損傷的案例報告。如果要用，一定要定期檢查肝功能。'],r:['neyman19','wilde24']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=Object.fromEntries(S.map(s=>[s.id,s]));
+let cat='all',q='';
+
+$('#faq').innerHTML=FAQ.map(f=>`<details class="faq"><summary>${esc(f.q)}</summary><div class="a">${f.a.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="refs">${f.r.map(id=>`<button type="button" data-go="${id}">${esc(byId[id].t)}（${byId[id].y}）</button>`).join('')}</div></div></details>`).join('');
+
+$('#cats').innerHTML=`<button type="button" data-c="all" class="on">全部</button>`+Object.entries(CATS).map(([k,v])=>`<button type="button" data-c="${k}">${v}</button>`).join('');
+
+function card(s){
+  return `<article id="s-${s.id}"><div class="meta"><span class="tag c">${CATS[s.c]}</span><span class="tag d">${esc(s.d)}</span>${s.n?`<span>${esc(s.n)}</span>`:''}<span>· ${s.y}</span></div>
+<h3>${esc(s.t)}</h3><p class="orig">${esc(s.o)}</p>
+<ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div class="mean">${esc(s.m)}</div>
+<p class="lim"><b>要小心的地方：</b>${esc(s.l)}</p>
+<p class="src">${esc(s.a)} ${esc(s.j)}. ${s.y}. <a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">doi:${esc(s.doi)}</a></p></article>`;
+}
+function render(){
+  const k=q.trim().toLowerCase();
+  const list=S.filter(s=>(cat==='all'||s.c===cat)&&(!k||[s.t,s.o,s.j,s.a,s.d,CATS[s.c],...s.f,s.m,s.l].join(' ').toLowerCase().includes(k)));
+  $('#list').innerHTML=list.map(card).join('')||'<p class="lead">找不到符合的研究，換個關鍵字試試看喵。</p>';
+  $('#count').textContent=`共 ${list.length} 篇`;
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+$('#faq').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  cat='all';q='';$('#q').value='';document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x.dataset.c==='all'));render();
+  const el=document.getElementById('s-'+b.dataset.go);
+  document.querySelectorAll('article.hl').forEach(x=>x.classList.remove('hl'));
+  el.classList.add('hl');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+$('#theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'});
+render();
+</script>
+</body>
+</html>
